@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshita Arya</title>
+<meta name="claude:search" content="A personal portfolio page for a senior backend software engineer. Visitors read selected projects with their results, an experience timeline, skills by years of use, and download the resume PDF. It has a stone and brick-red look with an animated diagram of an AI voice call pipeline. Also known as a developer portfolio or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal page for hiring managers: confident, specific, no fluff
+   IDEA an engineer's systems sheet: the live voice pipeline she built, drawn as a working route
+   PICTURE caller to STT to LLM to TTS route with a moving waveform token and the 1% to 4% result
+   COLOUR stone ground, black ink, brick accent, white panels; night is warm charcoal
+   TYPE Schibsted Grotesk 800 for name and figures, Schibsted Grotesk for text
+   LAYOUT laptop: name and intro across the top, pipeline full width beneath; phone: stacked, route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#f1ede7);--mut:light-dark(#4a4641,#b6afa6);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--accbg:light-dark(#c8371e,#c8371e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--mut);padding:6px 0}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(44px,8vw,88px);line-height:1;letter-spacing:-.03em;font-weight:800;margin:0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 8px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.role{font-size:22px;font-weight:500;margin:12px 0 0}
+.intro{font-size:17px;max-width:62ch;margin:0;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{font-size:14px;color:var(--mut);min-height:1.4em;margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts strong{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mut)}
+.pipe{margin-top:36px;background:var(--panel);border-radius:10px;padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+.pipe header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:20px}
+.pipe header p{margin:0;color:var(--mut);font-size:15px}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:50%;height:4px;background:var(--line);border-radius:2px}
+.st{position:relative;background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:132px}
+.st svg{width:44px;height:44px;margin:0 auto}
+.st b{font-size:16px}
+.st small{font-size:13px;color:var(--mut)}
+.st.hot{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.st.hot small{color:#fde3dc}
+.tok{position:absolute;top:calc(50% - 7px);left:6%;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent);animation:run 5s linear infinite;z-index:2}
+@keyframes run{0%{left:6%}100%{left:calc(94% - 14px)}}
+@media (prefers-reduced-motion:reduce){.tok{animation:none;left:50%}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:16px;margin-top:22px}
+.res div{border-top:2px solid var(--ink);padding-top:10px}
+.res strong{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.05;white-space:nowrap}
+.res .a{color:var(--acc)}
+.res span{display:block;color:var(--mut);font-size:15px}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .big{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1;color:var(--acc)}
+.card .big small{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px}
+.card p{margin:0}
+.card.wide{grid-column:1/-1}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
+.dark{background:#111;color:#f1ede7}
+:root[data-theme=dark] .dark{background:#0c0b0a}
+.xp{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.job{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid #3a3531}
+.job:first-child{border-top:0;padding-top:0}
+.when{color:#b6afa6;font-size:15px;white-space:nowrap}
+.job h3 span{font-weight:400;color:#b6afa6}
+.job ul{margin:6px 0 0;padding-left:18px;color:#e2ddd6}
+.job li{margin:5px 0}
+.bar{height:8px;border-radius:4px;background:#2b2724;margin-top:10px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:#ff6a4d}
+.skills{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 48px}
+.sk{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:10px 14px;align-items:center}
+.sk span{font-weight:500}
+.sk .m{height:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:5px;overflow:hidden}
+.sk .m i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.sk .m i.a{background:var(--acc)}
+.sk em{font-style:normal;color:var(--mut);font-size:14px;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .card{gap:4px}
+.side .card span{color:var(--mut)}
+footer{background:var(--accbg);color:#fff}
+footer h2{color:#fff}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start;justify-content:space-between}
+footer p{margin:0 0 6px;font-size:17px}
+footer .btn{border-color:#fff;color:#fff}
+footer .btn.w{background:#fff;color:#c8371e}
+footer .meta{font-size:14px;color:#fde3dc;margin-top:28px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr);align-items:start}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.work{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.o{display:none}.route{grid-template-columns:minmax(0,1fr)}.route::before{left:50%;right:auto;top:6%;bottom:6%;width:4px;height:auto}.st{min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;align-items:center}.st svg{margin:0;flex:none}.st div{display:flex;flex-direction:column}.tok{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Akshita Arya</b><a class="o" href="#work">Work</a><a class="o" href="#experience">Experience</a><a class="o" href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Akshita Arya</h1>
+      <p class="role">Senior Software Engineer at Justdial · Bangalore</p>
+      <p class="note" style="font-size:16px">Backend (Go, Node.js) · AI voice systems · Distributed systems</p>
+    </div>
+    <div>
+      <p class="intro">Backend engineer with 5+ years in Go and Node.js. At Justdial I build AI voice agents that handle ~60,000 calls a day, a news aggregation pipeline and a review moderation service for 45K+ reviews a day. I work across microservices, Kafka, RabbitMQ, Kubernetes, MongoDB, Elasticsearch and Redis, and I care about measurable results: conversion, latency and cost per call.</p>
+      <div class="acts">
+        <button class="btn p" id="dl" type="button">Download resume (PDF)</button>
+        <a class="btn" href="https://www.linkedin.com/in/akshita-arya/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+      <p class="note" id="dlnote"></p>
+    </div>
+  </div>
+
+  <section class="pipe" aria-label="AI voice bot pipeline">
+    <header><h3>AI voice bot pipeline I designed and shipped at Justdial</h3><p>Real-time, multilingual, for appointment booking and confirmation, queued on RabbitMQ</p></header>
+    <div class="route">
+      <span class="tok" aria-hidden="true"></span>
+      <div class="st"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 8c-3 0-6 3-6 7 0 12 9 21 21 21 4 0 7-3 7-6l-6-4-4 3c-4-2-7-5-9-9l3-4z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><div><b>Caller</b><small>~60,000 calls/day</small></div></div>
+      <div class="st"><svg viewBox="0 0 44 44" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 18v8M14 12v20M20 16v12M26 8v28M32 14v16M38 19v6"/></g></svg><div><b>Speech to text</b><small>Deepgram</small></div></div>
+      <div class="st hot"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M16 4v6M22 4v6M28 4v6M16 34v6M22 34v6M28 34v6M4 16h6M4 22h6M4 28h6M34 16h6M34 22h6M34 28h6"/></g><circle cx="22" cy="22" r="4" fill="currentColor"/></svg><div><b>LLM agent</b><small>6 languages</small></div></div>
+      <div class="st"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 17h7l9-7v24l-9-7H8z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 16c3 3 3 9 0 12M34 12c5 5 5 15 0 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Text to speech</b><small>ElevenLabs</small></div></div>
+      <div class="st"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="27" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 17h30M15 5v8M29 5v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M15 26l5 4 9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Booked</b><small>Appointment confirmed</small></div></div>
+    </div>
+    <div class="res">
+      <div><strong>~1% <span style="display:inline;color:var(--mut);font-size:.6em">to</span> <b class="a">~4%</b></strong><span>Conversion rate, a 4x increase over manual workflows and third-party vendors</span></div>
+      <div><strong>~60,000</strong><span>Calls handled per day</span></div>
+      <div><strong>Rs 6 <span style="display:inline;color:var(--mut);font-size:.6em">to</span> <b class="a">Rs 3</b></strong><span>Cost per AI call, cut by 50%</span></div>
+      <div><strong>6</strong><span>Languages supported, expanding user reach</span></div>
+    </div>
+  </section>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Selected work, with the numbers it moved</h2>
+  <div class="work">
+    <article class="card">
+      <div class="big">4x<small>conversion lift</small></div>
+      <h3>AI voice bots for appointment booking</h3>
+      <ul>
+        <li>Built voice bots for appointment booking and confirmation handling ~60,000 calls a day, raising conversion from ~1% to ~4% and beating manual calling and third-party vendors.</li>
+        <li>Built a low-latency real-time pipeline with LLMs, Deepgram (STT) and ElevenLabs (TTS) in 6 languages, with RabbitMQ for call queuing, retries and dead-letter queues.</li>
+        <li>Built an agent management dashboard for quickly deploying new AI agents, and cut cost per AI call from Rs 6 to Rs 3 (50%) while keeping the system scalable.</li>
+      </ul>
+      <div class="tags"><span>LLMs</span><span>Deepgram</span><span>ElevenLabs</span><span>RabbitMQ</span></div>
+    </article>
+    <article class="card">
+      <div class="big">JD News<small>aggregation pipeline</small></div>
+      <h3>News aggregation and ranking</h3>
+      <ul>
+        <li>Built the JD News pipeline in Node.js: RabbitMQ producer-consumer workers on Kubernetes read publisher RSS feeds (NDTV, Times of India, HT), dedupe, scrape full text and images, and store articles in MongoDB and Elasticsearch.</li>
+        <li>Used Elasticsearch similarity search to group the same story across publishers.</li>
+        <li>Ranked the feed by coverage, freshness and NER-based trends, and used an LLM to rewrite top stories.</li>
+      </ul>
+      <div class="tags"><span>Node.js</span><span>RabbitMQ</span><span>Kubernetes</span><span>Elasticsearch</span><span>LLMs</span></div>
+    </article>
+    <article class="card">
+      <div class="big">45K+<small>reviews a day</small></div>
+      <h3>Reviews and ratings moderation system</h3>
+      <ul>
+        <li>Built the reviews and ratings moderation service in Go, processing 45K+ reviews a day through a Kafka pipeline.</li>
+        <li>Automated detection of foul language and inappropriate content.</li>
+        <li>Added Google Reviews sync.</li>
+      </ul>
+      <div class="tags"><span>Go</span><span>Kafka</span><span>Content moderation</span><span>Google Reviews</span></div>
+    </article>
+    <article class="card">
+      <div class="big">5+<small>countries</small></div>
+      <h3>Microservices platform and international rollouts</h3>
+      <ul>
+        <li>Built a microservices architecture rolled out in 5+ countries, with async messaging over Kafka and RabbitMQ.</li>
+        <li>Led a backend team of 3+ developers.</li>
+        <li>Implemented authentication, authorisation and user role management, reducing security breaches by 40%.</li>
+      </ul>
+      <div class="tags"><span>Microservices</span><span>Kafka</span><span>RabbitMQ</span><span>Auth and RBAC</span></div>
+    </article>
+    <article class="card wide">
+      <div class="big">7M<small>records migrated</small></div>
+      <h3>MongoDB scale and search performance</h3>
+      <ul>
+        <li>Migrated 7 million user records into MongoDB with data integrity and availability.</li>
+        <li>Implemented sharding, improving database performance by 30%.</li>
+        <li>Cut data retrieval latency by 25% with Atlas Triggers and Atlas Search, and response time by 20% with Elasticsearch and Redis.</li>
+      </ul>
+      <div class="tags"><span>MongoDB</span><span>Elasticsearch</span><span>Redis</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band dark" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="xp" id="xp"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap skills">
+  <div>
+    <h2>Skills, by years of use</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+  <div class="side">
+    <div class="card"><h3>AI and voice stack</h3><span>LLMs, voice AI agents, Deepgram (STT), ElevenLabs (TTS), Sarvam AI</span></div>
+    <h2>Education</h2>
+    <div class="card"><h3>B.Tech in Computer Science</h3><span>Manav Rachna International University, 2016 to 2020</span></div>
+    <div class="card"><h3>MongoDB SI Associate Certification</h3><span>MongoDB, 2024</span></div>
+    <div class="card"><h3>Open to</h3><span>SDE 2 and Senior Software Engineer roles. Office, hybrid or remote, any city in India.</span></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <div class="row">
+    <div>
+      <p>Email: <a href="mailto:akshita.arya9864@gmail.com">akshita.arya9864@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/akshita-arya/" target="_blank" rel="noopener">linkedin.com/in/akshita-arya</a></p>
+      <p>Based in Bangalore, India</p>
+    </div>
+    <div class="acts" style="margin-top:0">
+      <button class="btn w" id="dl2" type="button">Download resume (PDF)</button>
+      <a class="btn" href="https://www.linkedin.com/in/akshita-arya/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+  <p class="meta">© 2026 Akshita Arya</p>
+</div></footer>
+
+<script>
+{
+const jobs=[
+ {when:"Jan 2025 to present",span:[2025,2027],role:"Senior Software Engineer",co:"Justdial",pts:["Built AI voice bots (~60,000 calls/day) for appointment booking and confirmation, lifting conversion from ~1% to ~4%.","Real-time voice pipeline (LLMs, Deepgram, ElevenLabs) in 6 languages with RabbitMQ queuing, retries and dead-letter queues; agent management dashboard; cost per AI call cut from Rs 6 to Rs 3.","Built the JD News aggregation pipeline in Node.js on RabbitMQ and Kubernetes, with Elasticsearch story grouping, trend-based ranking and LLM rewrites.","Built a Go moderation service processing 45K+ reviews/day through Kafka, with Google Reviews sync."]},
+ {when:"Dec 2021 to Jan 2025",span:[2021.92,2025],role:"Sr. Associate Technology",co:"Techchefz",pts:["Built a microservices architecture rolled out in 5+ countries with async messaging over Kafka/RabbitMQ; led a backend team of 3+.","Auth, authorisation and role management that cut security breaches by 40%.","MongoDB sharding (+30% performance), Atlas Search (-25% latency), Elasticsearch + Redis (-20% response time), 7M-record migration."]},
+ {when:"Jul 2020 to Dec 2021",span:[2020.5,2021.92],role:"Software Development Engineer",co:"Coforge",pts:["Ticketing and CS resolutions."]}
+];
+const t0=2020.5,t1=2027;
+const pct=v=>((v-t0)/(t1-t0)*100).toFixed(1);
+document.getElementById("xp").innerHTML=jobs.map(j=>`<div class="job"><div><div class="when">${j.when}</div><div class="bar" aria-hidden="true"><i style="left:${pct(j.span[0])}%;right:${(100-pct(j.span[1])).toFixed(1)}%"></i></div></div><div><h3>${j.role} <span>at ${j.co}</span></h3><ul>${j.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></div>`).join("");
+const skills=[["Node.js",5],["Express.js",5],["JavaScript",5],["MongoDB",5],["Microservices",5],["Kafka",3],["RabbitMQ",3],["AWS",3],["Docker",3],["Elasticsearch",3],["Redis",3],["Go",2],["SQL",2],["Kubernetes",2],["LLMs and voice AI",2],["React",1]];
+document.getElementById("sk").innerHTML=skills.map(([n,y])=>`<span>${n}</span><div class="m"><i class="${y>=5?"a":""}" style="width:${y/5*100}%"></i></div><em>${y} yr${y>1?"s":""}</em>`).join("");
+const FILE="Akshita_Arya_Resume.pdf";
+const note=document.getElementById("dlnote");
+let dlp=null;
+try{dlp=window.claude?.use?window.claude.use("downloads"):null}catch(e){dlp=null}
+async function grab(){
+  try{
+    const dl=dlp?await dlp:null;
+    if(dl){
+      const r=await fetch(FILE);
+      if(!r.ok)throw {code:"fetch"};
+      const b=await r.blob();
+      await dl.save({filename:FILE,data:b});
+      note.textContent="Resume saved.";
+      return;
+    }
+    window.location.href=FILE;
+  }catch(e){
+    if(e&&e.code==="declined"){note.textContent="Download cancelled.";return}
+    note.textContent="Opening the resume instead.";
+    window.location.href=FILE;
+  }
+}
+document.getElementById("dl").addEventListener("click",grab);
+document.getElementById("dl2").addEventListener("click",grab);
+}
+</script>
+</body>
+</html>
